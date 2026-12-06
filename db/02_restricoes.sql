@@ -1,0 +1,14 @@
+-- ============================================================================
+-- 02_restricoes.sql: funções de trigger e triggers
+-- Responsáveis: Frente 3 (R1, R3, R5, salão com jogo) e Frente 4 (R2, R4, R6,
+-- R7, coerência de tipos).
+--
+-- Combinados:
+--   * Todo erro no formato: RAISE EXCEPTION 'R<n>: <mensagem em português>';
+--   * Regras de "pelo menos" / "exatamente" usam trigger adiado:
+--     CREATE CONSTRAINT TRIGGER ... DEFERRABLE INITIALLY DEFERRED
+--   * Cada restrição numa seção própria, com um comentário dizendo o que ela
+--     garante e por que foi feita assim.
+-- ============================================================================
+
+-- (vazio por enquanto)

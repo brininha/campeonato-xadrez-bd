@@ -1,0 +1,14 @@
+-- ============================================================================
+-- 03_consultas.sql: as 5 consultas como funções SQL que devolvem tabela
+-- Responsável: Frente 2.
+--
+-- Assinaturas combinadas (o menu e a app chamam exatamente estas):
+--   consulta_1(p_ini DATE, p_fim DATE)               hotel com mais jogos (empates incluídos)
+--   consulta_2(p_pais VARCHAR)                       árbitros de jogos com jogadores do país X
+--   consulta_3()                                     jogadores que só jogaram onde estavam hospedados
+--   consulta_4()                                     participantes que foram jogador e árbitro
+--   consulta_5(p_hotel INT, p_ini DATE, p_fim DATE)  programação por hotel, data e salão
+-- Parâmetros opcionais aceitam NULL (= sem filtro).
+-- ============================================================================
+
+-- (vazio por enquanto)
