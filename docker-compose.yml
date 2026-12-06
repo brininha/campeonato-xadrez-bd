@@ -1,0 +1,37 @@
+# Sobe o banco (PostgreSQL 16, já com db/reset.sql aplicado) e a app web.
+#   docker compose up --build      -> app em http://localhost:8000
+#   docker compose down -v         -> apaga também os dados do banco
+services:
+  banco:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: xadrez
+      POSTGRES_PASSWORD: xadrez   # senha só do banco local de desenvolvimento
+      POSTGRES_DB: xadrez
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db:/db:ro
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: só responde depois que a inicialização (reset.sql) terminou
+      test: ["CMD-SHELL", "pg_isready -U xadrez -d xadrez -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://xadrez:xadrez@banco:5432/xadrez
+    ports:
+      - "8000:8000"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  dados:
