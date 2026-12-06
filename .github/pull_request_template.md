@@ -12,4 +12,3 @@
 - [ ] Testes passando (`pytest`)
 - [ ] Erros de trigger no formato `R<n>: <mensagem em português>`
 - [ ] Nenhuma senha ou `DATABASE_URL` real no código
-- [ ] Revisão pedida a alguém de outra frente
