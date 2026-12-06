@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Commit Mate{% endblock %} · Campeonato de Xadrez</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', path='estilo.css') }}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><a href="/" class="marca">♟️ Commit Mate</a></li></ul>
+      <ul>
+        <li><a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Jogos</a></li>
+        <li><span class="em-breve" title="Em construção">Cadastros</span></li>
+        <li><span class="em-breve" title="Em construção">Consultas</span></li>
+        <li><span class="em-breve" title="Em construção">Laboratório</span></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer class="container">
+    <small>Campeonato Mundial de Xadrez · Gênios Nerds da EACH-USP · Banco de Dados I, 2026</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Jogos{% endblock %}
+{% block conteudo %}
+<hgroup>
+  <h1>Programação dos jogos</h1>
+  <p>Todos os jogos do campeonato, por data, hotel e salão.</p>
+</hgroup>
+
+<label for="filtro-hotel">Hotel</label>
+<select id="filtro-hotel" name="hotel"
+        hx-get="/jogos" hx-target="#tabela-jogos" hx-trigger="change"
+        hx-push-url="false">
+  <option value="">Todos os hotéis</option>
+  {% for h in hoteis %}
+  <option value="{{ h.cod_hotel }}" {% if h.cod_hotel == hotel_escolhido %}selected{% endif %}>{{ h.nome }}</option>
+  {% endfor %}
+</select>
+
+<div id="tabela-jogos">
+  {% include "_tabela_jogos.html" %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% if jogos %}
+<div class="overflow-auto">
+<table class="striped">
+  <thead>
+    <tr>
+      <th>Jogo</th>
+      <th>Data</th>
+      <th>Hotel</th>
+      <th>Salão</th>
+      <th>Brancas</th>
+      <th>Pretas</th>
+      <th>Árbitro</th>
+      <th>Entradas</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for j in jogos %}
+    <tr>
+      <td>{{ j.jogo }}</td>
+      <td>{{ j.data.strftime('%d/%m/%Y') }}</td>
+      <td>{{ j.hotel }}</td>
+      <td>{{ j.salao }}</td>
+      <td>{{ j.brancas or '—' }}{% if j.pais_brancas %} <small>({{ j.pais_brancas }})</small>{% endif %}</td>
+      <td>{{ j.pretas or '—' }}{% if j.pais_pretas %} <small>({{ j.pais_pretas }})</small>{% endif %}</td>
+      <td>{{ j.arbitro }} <small>({{ j.pais_arbitro }})</small></td>
+      <td>{{ j.entradas }} / {{ j.capacidade }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><small>{{ jogos|length }} jogo{{ 's' if jogos|length != 1 }}.</small></p>
+{% else %}
+<p>Nenhum jogo encontrado.</p>
+{% endif %}
