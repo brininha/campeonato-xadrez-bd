@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Banco fora do ar{% endblock %}
+{% block conteudo %}
+<article>
+  <header><strong>Não foi possível falar com o banco de dados.</strong></header>
+  <p>Confira se o PostgreSQL está rodando e se a variável <code>DATABASE_URL</code> aponta para ele.
+     Com Docker: <code>docker compose up</code>.</p>
+  <details>
+    <summary>Detalhes do erro</summary>
+    <pre>{{ mensagem }}</pre>
+  </details>
+</article>
+{% endblock %}

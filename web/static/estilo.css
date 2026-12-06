@@ -1,0 +1,6 @@
+/* Ajustes por cima do Pico.css */
+.marca { font-weight: 700; }
+.em-breve { color: var(--pico-muted-color); cursor: not-allowed; }
+td small { color: var(--pico-muted-color); }
+#filtro-hotel { max-width: 24rem; }
+footer { margin-top: 2rem; text-align: center; }
