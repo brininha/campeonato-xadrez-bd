@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Variáveis de ambiente e segredos (DATABASE_URL, senhas)
+.env
+.env.*
+!.env.example
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# LaTeX (relatório): só o .tex e o PDF final vão para o repositório
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# draw.io: backups automáticos
+*.drawio.bkp
+.$*.drawio*
