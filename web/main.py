@@ -21,12 +21,11 @@ app.mount("/static", StaticFiles(directory=PASTA / "static"), name="static")
 templates = Jinja2Templates(directory=PASTA / "templates")
 
 # Programação dos jogos. A data vem da Jornada (dia, mes, ano).
-# Quando a Frente 1 acrescentar Salao.nome, trocar "salao" por s.nome.
 SQL_JOGOS = """
 SELECT j.num_consecutivo                                  AS jogo,
        make_date(jr.ano, jr.mes, jr.dia)                  AS data,
        h.nome                                             AS hotel,
-       'Salão ' || j.cod_salao                            AS salao,
+       s.nome                                             AS salao,
        concat_ws(' ', pb.primeiro_nome, pb.sobrenome)     AS brancas,
        paisb.nome                                         AS pais_brancas,
        concat_ws(' ', pp.primeiro_nome, pp.sobrenome)     AS pretas,
