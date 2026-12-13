@@ -8,9 +8,12 @@ funções SQL criadas em db/03_consultas.sql; o menu só pede os parâmetros,
 chama a função e mostra o resultado como tabela.
 
 Parâmetros (premissas do grupo, ver docs/decisoes.md):
-    X = país              consulta 2 (padrão: Brasil)
-    Y = hotel             consulta 5 (opcional)
-    Z = intervalo de datas consultas 1 e 5 (opcional)
+    X = país               consultas 1, 2, 3 e 4 (na 2 é obrigatória)
+    Y = hotel              consultas 2, 3 e 5
+    Z = intervalo de datas consultas 1 e 5; data única nas consultas 2 e 3
+    Extra na consulta 4: campeonato do histórico e flag "só histórico"
+
+Todos os filtros são opcionais: Enter = sem filtro (NULL).
 """
 
 import sys
@@ -99,20 +102,78 @@ def ler_hotel() -> int | None:
         print("  Código inválido. Use um dos números da lista.")
 
 
+def ler_pais_opcional() -> str | None:
+    """Igual a ler_pais, mas Enter = sem filtro (None)."""
+    paises = [linha["nome"] for linha in db.consultar("SELECT nome FROM Pais ORDER BY nome")]
+    print("X = país (opcional). Disponíveis:", ", ".join(paises))
+    while True:
+        texto = perguntar("  Filtrar por país (Enter = todos): ")
+        if not texto:
+            return None
+        for pais in paises:
+            if sem_acento(pais) == sem_acento(texto):
+                return pais
+        print("  País não encontrado. Use um dos nomes da lista ou Enter para todos.")
+
+
+def ler_campeonato() -> int | None:
+    """Campeonato do histórico (consulta 4). Enter = todos (None)."""
+    campeonatos = db.consultar(
+        "SELECT cod_campeonato, nome FROM CampeonatoParticipado ORDER BY cod_campeonato"
+    )
+    print("  Campeonatos do histórico:")
+    for c in campeonatos:
+        print(f"    {c['cod_campeonato']} - {c['nome']}")
+    codigos = {c["cod_campeonato"] for c in campeonatos}
+    while True:
+        texto = perguntar("  Código do campeonato (Enter = todos): ")
+        if not texto:
+            return None
+        if texto.isdigit() and int(texto) in codigos:
+            return int(texto)
+        print("  Código inválido. Use um dos números da lista.")
+
+
+def ler_sim_nao(rotulo: str) -> bool:
+    """Pergunta sim/não. Enter = não."""
+    while True:
+        texto = perguntar(f"  {rotulo} (s/n, Enter = n): ").strip().lower()
+        if texto in ("", "n", "nao", "não"):
+            return False
+        if texto in ("s", "sim", "y", "yes"):
+            return True
+        print("  Responda s ou n.")
+
+
 # ----------------------------------------------------------------------------
 # As 5 consultas: título, função SQL e como pedir os parâmetros
 # ----------------------------------------------------------------------------
 
 def params_1():
-    return ler_intervalo()
+    inicio, fim = ler_intervalo()
+    pais = ler_pais_opcional()
+    return inicio, fim, pais
 
 
 def params_2():
-    return (ler_pais(),)
+    pais = ler_pais()
+    hotel = ler_hotel()
+    data = ler_data("Data do jogo")
+    return pais, hotel, data
 
 
-def sem_params():
-    return ()
+def params_3():
+    pais = ler_pais_opcional()
+    hotel = ler_hotel()
+    data = ler_data("Data do jogo")
+    return pais, hotel, data
+
+
+def params_4():
+    pais = ler_pais_opcional()
+    campeonato = ler_campeonato()
+    so_historico = ler_sim_nao("Considerar só o histórico (sem o papel atual)?")
+    return pais, campeonato, so_historico
 
 
 def params_5():
@@ -124,8 +185,8 @@ def params_5():
 CONSULTAS = {
     "1": ("Hotel onde mais jogos foram realizados, e quantos", "consulta_1", params_1),
     "2": ("Árbitros (nome e país) de jogos com jogadores do país X", "consulta_2", params_2),
-    "3": ("Jogadores que só jogaram em hotéis onde estavam hospedados", "consulta_3", sem_params),
-    "4": ("Participantes que já foram jogadores e árbitros", "consulta_4", sem_params),
+    "3": ("Jogadores que só jogaram em hotéis onde estavam hospedados", "consulta_3", params_3),
+    "4": ("Participantes que já foram jogadores e árbitros", "consulta_4", params_4),
     "5": ("Programação dos jogos por hotel, data e salão", "consulta_5", params_5),
 }
 
