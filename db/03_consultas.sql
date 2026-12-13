@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION consulta_1(p_ini DATE DEFAULT NULL, p_fim DATE DEFAULT NULL, p_hotel INT DEFAULT NULL)
+CREATE OR REPLACE FUNCTION consulta_1(p_ini DATE DEFAULT NULL, p_fim DATE DEFAULT NULL, p_pais VARCHAR DEFAULT NULL)
 RETURNS TABLE (hotel VARCHAR, jogos INT)
 LANGUAGE sql
 STABLE
@@ -11,7 +11,14 @@ AS $funcao$
         JOIN Hotel h    ON h.cod_hotel = j.cod_hotel
         WHERE (p_ini IS NULL OR make_date(jr.ano, jr.mes, jr.dia) >= p_ini)
           AND (p_fim  IS NULL OR make_date(jr.ano, jr.mes, jr.dia) <= p_fim)
-          AND (p_hotel IS NULL OR j.cod_hotel = p_hotel)
+          AND (p_pais IS NULL OR EXISTS (
+              SELECT 1
+              FROM Joga jo
+              JOIN Participante jp ON jp.num_associado = jo.num_associado
+              JOIN Pais pp          ON pp.num_pais = jp.num_pais
+              WHERE jo.num_consecutivo = j.num_consecutivo
+                AND pp.nome = p_pais
+          ))
         GROUP BY h.nome
     ),
     ranking AS (

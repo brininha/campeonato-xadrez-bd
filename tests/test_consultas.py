@@ -41,10 +41,24 @@ def test_consulta_1_empate():
     ]
 
 
-def test_consulta_1_filtro_hotel():
-    # p_hotel = 3 (Bispo Branco): só os jogos dele contam -> 2 jogos.
-    linhas = db.chamar_funcao("consulta_1", None, None, 3)
+def test_consulta_1_filtro_pais():
+    # p_pais = 'Estados Unidos': contam só jogos com jogador americano.
+    # São os jogos 2 (Nakamura), 3 e 6 (Caruana) e 8 (Nakamura):
+    # Bispo Branco fica com 2 (6 e 8), Xadrez Real com 1 (o 2), Grand Plaza
+    # com 1 (o 3) -> o vencedor muda para o Bispo Branco.
+    linhas = db.chamar_funcao("consulta_1", None, None, "Estados Unidos")
     assert _tuplas(linhas, ["hotel", "jogos"]) == [("Hotel Bispo Branco", 2)]
+
+
+def test_consulta_1_filtro_pais_empate():
+    # p_pais = 'Índia': jogos 3 (Grand Plaza), 5 (Xadrez Real) e 8
+    # (Bispo Branco) -> os três hotéis empatam com 1 jogo cada.
+    linhas = db.chamar_funcao("consulta_1", None, None, "Índia")
+    assert _tuplas(linhas, ["hotel", "jogos"]) == [
+        ("Grand Plaza Hotel", 1),
+        ("Hotel Bispo Branco", 1),
+        ("Hotel Xadrez Real", 1),
+    ]
 
 
 # ----------------------------------------------------------------------------
