@@ -268,3 +268,259 @@ $$;
 CREATE TRIGGER trg_r7_jornada
     AFTER UPDATE OF dia, mes, ano ON Jornada
     FOR EACH ROW EXECUTE FUNCTION f4_r7_jornada();
+
+-- ============================================================================
+-- FRENTE 3: R1, R3, R5 e salão com jogo (restrições de cardinalidade)
+--
+-- São regras de "exatamente" / "pelo menos" entre tabelas diferentes, elas contam
+-- linhas de uma tabela para cada linha de outra. Não cabem em CHECK (que só
+-- enxerga a própria linha) nem em FK (que garante que o pai existe, mas não
+-- que o pai tem filhos).
+--
+-- Também não dá para conferi-las a cada comando, pois um Jogo nasce sem jogadores
+-- e sem movimento, e só fica completo alguns INSERT depois. Por isso os
+-- triggers são CONSTRAINT TRIGGER ... DEFERRABLE INITIALLY DEFERRED: rodam no
+-- COMMIT, com a transação inteira à vista (Jogo + 2 Joga + Movimento).
+--
+-- Cada regra tem UMA função que confere a
+-- condição e um trigger para cada tabela por onde a violação pode entrar.
+--
+-- ON DELETE CASCADE: apagar um Jogo apaga os Joga e os Movimento dele, e
+-- apagar um Salao apaga os Jogo dele. Os triggers dos filhos disparam nessas
+-- exclusões, mas no COMMIT o pai já não existe. Toda função de conferência
+-- começa perguntando se o pai (Jogo, Participante ou Salao) AINDA EXISTE; se
+-- não existe, não há o que exigir dele e nada é lançado.
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- R1: todo jogo tem exatamente dois jogadores.
+-- Parte A (imediata): o 3º jogador é recusado no próprio comando. O "máximo"
+--   pode ser conferido na hora, porque nenhuma transação válida passa por um
+--   estado com três jogadores no mesmo jogo.
+-- Parte B (adiada): o "mínimo" só pode ser conferido no COMMIT. Confere
+--   COUNT(*) = 2 em todo jogo criado ou que teve jogador incluído, removido
+--   ou movido na transação.
+-- A cor (uma Brancas e uma Pretas) fica por conta de uq_joga_cor e ck_joga_cor.
+-- ----------------------------------------------------------------------------
+CREATE FUNCTION f3_r1_terceiro_jogador() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    -- UPDATE que não muda o jogo não acrescenta jogador a ninguém.
+    IF TG_OP = 'UPDATE' AND NEW.num_consecutivo = OLD.num_consecutivo THEN
+        RETURN NEW;
+    END IF;
+
+    -- Trava o jogo: duas transações não acrescentam jogador nele ao mesmo tempo.
+    PERFORM 1 FROM Jogo WHERE num_consecutivo = NEW.num_consecutivo
+        FOR NO KEY UPDATE;
+
+    IF (SELECT count(*) FROM Joga WHERE num_consecutivo = NEW.num_consecutivo) >= 2 THEN
+        RAISE EXCEPTION 'R1: o jogo % já tem dois jogadores e não aceita o participante %',
+            NEW.num_consecutivo, NEW.num_associado;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_r1_terceiro_jogador
+    BEFORE INSERT OR UPDATE OF num_consecutivo ON Joga
+    FOR EACH ROW EXECUTE FUNCTION f3_r1_terceiro_jogador();
+
+CREATE FUNCTION f3_verifica_r1(p_jogo INT) RETURNS void
+LANGUAGE plpgsql AS $$
+DECLARE
+    v_jogadores INT;
+BEGIN
+    -- Jogo apagado (os Joga foram junto, em cascata): nada a exigir.
+    IF NOT EXISTS (SELECT 1 FROM Jogo WHERE num_consecutivo = p_jogo) THEN
+        RETURN;
+    END IF;
+
+    SELECT count(*) INTO v_jogadores FROM Joga WHERE num_consecutivo = p_jogo;
+
+    IF v_jogadores <> 2 THEN
+        RAISE EXCEPTION 'R1: o jogo % tem % jogador(es); todo jogo precisa de exatamente 2',
+            p_jogo, v_jogadores;
+    END IF;
+END;
+$$;
+
+-- Serve para Jogo e Joga: as duas têm a coluna num_consecutivo.
+CREATE FUNCTION f3_r1_por_jogo() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP <> 'INSERT' THEN
+        PERFORM f3_verifica_r1(OLD.num_consecutivo);
+    END IF;
+    IF TG_OP <> 'DELETE' THEN
+        PERFORM f3_verifica_r1(NEW.num_consecutivo);
+    END IF;
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_r1_jogo
+    AFTER INSERT ON Jogo
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r1_por_jogo();
+
+CREATE CONSTRAINT TRIGGER trg_r1_joga
+    AFTER INSERT OR DELETE OR UPDATE OF num_consecutivo ON Joga
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r1_por_jogo();
+
+-- ----------------------------------------------------------------------------
+-- R3: todo participante participa de pelo menos um jogo (o jogador em Joga,
+-- o árbitro como num_arbitro de Jogo).
+-- Caminhos da violação: cadastrar um participante (Participante), tirar ou
+-- trocar o jogador de um jogo (Joga) e apagar um jogo ou trocar o árbitro
+-- dele (Jogo). Apagar um Jogo apaga os Joga em cascata, e o trigger de Joga
+-- confere cada jogador que estava nele.
+-- ----------------------------------------------------------------------------
+CREATE FUNCTION f3_verifica_r3(p_participante INT) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    -- Participante apagado ou renumerado: nada a exigir do número antigo.
+    IF NOT EXISTS (SELECT 1 FROM Participante WHERE num_associado = p_participante) THEN
+        RETURN;
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM Joga WHERE num_associado = p_participante)
+       AND NOT EXISTS (SELECT 1 FROM Jogo WHERE num_arbitro = p_participante) THEN
+        RAISE EXCEPTION 'R3: o participante % não participa de nenhum jogo',
+            p_participante;
+    END IF;
+END;
+$$;
+
+CREATE FUNCTION f3_r3_participante() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_r3(NEW.num_associado);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_r3_participante
+    AFTER INSERT ON Participante
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r3_participante();
+
+CREATE FUNCTION f3_r3_joga() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_r3(OLD.num_associado);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_r3_joga
+    AFTER DELETE OR UPDATE OF num_associado ON Joga
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r3_joga();
+
+CREATE FUNCTION f3_r3_jogo() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_r3(OLD.num_arbitro);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_r3_jogo
+    AFTER DELETE OR UPDATE OF num_arbitro ON Jogo
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r3_jogo();
+
+-- ----------------------------------------------------------------------------
+-- R5: todo jogo tem pelo menos um movimento.
+-- Caminhos da violação: criar um jogo (Jogo) e apagar ou mover para outro
+-- jogo um movimento (Movimento).
+-- ----------------------------------------------------------------------------
+CREATE FUNCTION f3_verifica_r5(p_jogo INT) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    -- Jogo apagado (os Movimento foram junto, em cascata): nada a exigir.
+    IF NOT EXISTS (SELECT 1 FROM Jogo WHERE num_consecutivo = p_jogo) THEN
+        RETURN;
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM Movimento WHERE num_consecutivo = p_jogo) THEN
+        RAISE EXCEPTION 'R5: o jogo % não tem nenhum movimento', p_jogo;
+    END IF;
+END;
+$$;
+
+CREATE FUNCTION f3_r5_jogo() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_r5(NEW.num_consecutivo);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_r5_jogo
+    AFTER INSERT ON Jogo
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r5_jogo();
+
+CREATE FUNCTION f3_r5_movimento() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_r5(OLD.num_consecutivo);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_r5_movimento
+    AFTER DELETE OR UPDATE OF num_consecutivo ON Movimento
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_r5_movimento();
+
+-- ----------------------------------------------------------------------------
+-- Salão (1,n) em Celebra: todo salão cadastrado sedia pelo menos um jogo.
+-- Caminhos da violação: cadastrar um salão (Salao) e apagar ou mover para
+-- outro salão um jogo (Jogo).
+-- ----------------------------------------------------------------------------
+CREATE FUNCTION f3_verifica_salao(p_salao INT, p_hotel INT) RETURNS void
+LANGUAGE plpgsql AS $$
+BEGIN
+    -- Salão apagado (os Jogo foram junto, em cascata): nada a exigir.
+    IF NOT EXISTS (SELECT 1 FROM Salao
+                   WHERE cod_salao = p_salao AND cod_hotel = p_hotel) THEN
+        RETURN;
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM Jogo
+                   WHERE cod_salao = p_salao AND cod_hotel = p_hotel) THEN
+        RAISE EXCEPTION 'Salao: o salão % do hotel % não sedia nenhum jogo',
+            p_salao, p_hotel;
+    END IF;
+END;
+$$;
+
+CREATE FUNCTION f3_salao_novo() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_salao(NEW.cod_salao, NEW.cod_hotel);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_salao_novo
+    AFTER INSERT ON Salao
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_salao_novo();
+
+CREATE FUNCTION f3_salao_jogo() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    PERFORM f3_verifica_salao(OLD.cod_salao, OLD.cod_hotel);
+    RETURN NULL;
+END;
+$$;
+
+CREATE CONSTRAINT TRIGGER trg_salao_jogo
+    AFTER DELETE OR UPDATE OF cod_salao, cod_hotel ON Jogo
+    DEFERRABLE INITIALLY DEFERRED
+    FOR EACH ROW EXECUTE FUNCTION f3_salao_jogo();
