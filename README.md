@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/img/banner.svg" alt="Commit Mate: banco de dados do campeonato mundial de xadrez" width="100%">
+</p>
+
 # Commit Mate
 
 Banco de dados do campeonato mundial de xadrez organizado pelo clube **Gênios Nerds da EACH-USP**. Trabalho semestral da disciplina de Banco de Dados I da graduação.
