@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Cadastros{% endblock %}
+{% block conteudo %}
+<hgroup>
+  <h1>Cadastros</h1>
+  <p>As 13 tabelas do banco. Toda gravação passa pelas constraints e triggers: se o banco recusar, a página mostra o motivo.</p>
+</hgroup>
+<div class="grade-cartoes">
+  {% for chave, t in tabelas.items() %}
+  <article>
+    <header><a href="/cadastros/{{ chave }}"><strong>{{ t.titulo }}</strong></a>
+      <small class="contagem">{{ contagens[chave] }}</small></header>
+    <small>{{ t.descricao }}</small>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

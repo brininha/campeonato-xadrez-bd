@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Recarregar dados{% endblock %}
+{% block conteudo %}
+<h1>Recarregar os dados</h1>
+{% if ok %}
+<p class="sucesso" role="status">✓ Banco recriado: esquema, restrições, consultas e seed carregados de novo.</p>
+{% else %}
+<article class="recusa" role="alert"><strong>{{ mensagem }}</strong></article>
+{% endif %}
+{% if detalhes %}<pre><code>{{ detalhes }}</code></pre>{% endif %}
+<p><a href="/laboratorio">Voltar ao laboratório</a> · <a href="/">Ver os jogos</a></p>
+{% endblock %}

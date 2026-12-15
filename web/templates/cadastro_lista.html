@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}{{ tabela.titulo }}{% endblock %}
+{% block conteudo %}
+<nav aria-label="breadcrumb"><ul><li><a href="/cadastros">Cadastros</a></li><li>{{ tabela.titulo }}</li></ul></nav>
+<hgroup>
+  <h1>{{ tabela.titulo }}</h1>
+  <p>{{ tabela.descricao }} <small>Tabela <code>{{ tabela.nome }}</code>.</small></p>
+</hgroup>
+
+{% if ok %}<p class="sucesso" role="status">✓ {{ ok }}</p>{% endif %}
+{% include "_erro.html" %}
+
+<p><a href="/cadastros/{{ nome }}/novo" role="button">{% if tabela.criar_em %}Novo jogo (assistente){% else %}Incluir{% endif %}</a></p>
+
+{% if linhas %}
+<div class="overflow-auto">
+<table class="striped">
+  <thead><tr>
+    {% for c in tabela.campos_lista %}<th>{{ c.rotulo }}</th>{% endfor %}
+    <th></th>
+  </tr></thead>
+  <tbody>
+  {% for linha in linhas %}
+    {% set k = chave(linha, tabela) %}
+    <tr>
+      {% for c in tabela.campos_lista %}
+      {% set v = valor_form(linha, c) %}
+      <td>{% if c.tipo == 'ref' %}{{ rotulos[c.nome].get(v, v) }}{% elif c.tipo == 'data' %}{{ linha[c.nome]|formatar }}{% else %}{{ linha[c.colunas[0]]|formatar }}{% endif %}</td>
+      {% endfor %}
+      <td class="acoes">
+        <a href="/cadastros/{{ nome }}/{{ k }}/editar">Editar</a>
+        <form method="post" action="/cadastros/{{ nome }}/{{ k }}/apagar"
+              onsubmit="return confirm('Apagar este registro? Registros que dependem dele podem ser apagados junto (ON DELETE CASCADE).')">
+          <button type="submit" class="outline secondary apagar">Apagar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><small>{{ linhas|length }} registro{{ 's' if linhas|length != 1 }}.</small></p>
+{% else %}
+<p>Nenhum registro.</p>
+{% endif %}
+{% endblock %}

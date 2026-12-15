@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}Novo jogo{% endblock %}
+{% block conteudo %}
+<hgroup>
+  <h1>Novo jogo</h1>
+  <p>O jogo, os dois jogadores e os movimentos entram numa transação só. Se alguma regra falhar, nada é gravado.</p>
+</hgroup>
+
+{% include "_erro.html" %}
+
+<form method="post">
+  <fieldset class="grade-campos">
+    <label>Número do jogo
+      <input type="number" name="numero" value="{{ v.numero }}" required>
+    </label>
+    <label>Salão
+      <select name="salao" required>
+        <option value="">Escolha…</option>
+        {% for o in saloes %}<option value="{{ o.valor }}" {% if o.valor == v.salao %}selected{% endif %}>{{ o.rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Jornada
+      <select name="jornada" required>
+        <option value="">Escolha…</option>
+        {% for o in jornadas %}<option value="{{ o.valor }}" {% if o.valor == v.jornada %}selected{% endif %}>{{ o.rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Entradas vendidas
+      <input type="number" name="entradas" value="{{ v.entradas }}" min="0" required>
+    </label>
+    <label>Árbitro
+      <select name="arbitro" required>
+        <option value="">Escolha…</option>
+        {% for o in arbitros %}<option value="{{ o.valor }}" {% if o.valor == v.arbitro %}selected{% endif %}>{{ o.rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Brancas
+      <select name="brancas" required>
+        <option value="">Escolha…</option>
+        {% for o in jogadores %}<option value="{{ o.valor }}" {% if o.valor == v.brancas %}selected{% endif %}>{{ o.rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Pretas
+      <select name="pretas" required>
+        <option value="">Escolha…</option>
+        {% for o in jogadores %}<option value="{{ o.valor }}" {% if o.valor == v.pretas %}selected{% endif %}>{{ o.rotulo }}</option>{% endfor %}
+      </select>
+    </label>
+  </fieldset>
+  <label>Movimentos <small>(uma jogada por linha; comentário opcional depois de <code>#</code>)</small>
+    <textarea name="movimentos" rows="5" placeholder="e4 # abertura do rei&#10;e5&#10;Cf3">{{ v.movimentos }}</textarea>
+  </label>
+  <small>Deixar sem movimentos é permitido no formulário, para ver a R5 recusar o jogo.</small>
+  <div class="botoes">
+    <button type="submit">Gravar jogo</button>
+    <a href="/" role="button" class="secondary outline">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

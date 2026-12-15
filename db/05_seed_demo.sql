@@ -1,6 +1,13 @@
 -- ============================================================================
 -- 05_seed_demo.sql: dados extras só para a demonstração da app (opcional)
--- Responsável: Frente 5. Não é usado nos testes.
+-- Responsável: Frente 5.
+--
+-- Fica VAZIO de propósito. Os testes ignoram este arquivo, mas o reset.sql o
+-- roda logo depois do 04_seed.sql, e é esse banco que o menu, a app e o vídeo
+-- mostram. Os resultados esperados das consultas (topo do 04_seed.sql) contam
+-- exatamente os dados do seed; qualquer linha aqui faria a tela divergir deles.
+--
+-- Para a demonstração, os dados novos entram pela própria app: o assistente
+-- "Novo jogo" e os cadastros. Se a app publicada ficar bagunçada, o botão
+-- "Recarregar o seed" (Laboratório) volta tudo ao estado do seed.
 -- ============================================================================
-
--- (vazio por enquanto)

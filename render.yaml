@@ -1,0 +1,18 @@
+# Blueprint do Render: publica a app web a partir da main.
+# Passo a passo em docs/deploy.md. Os segredos (DATABASE_URL, ADMIN_TOKEN)
+# ficam só no painel do Render, nunca aqui.
+services:
+  - type: web
+    name: commit-mate
+    runtime: docker
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: .
+    plan: free
+    branch: main
+    autoDeploy: true          # novo deploy a cada merge na main
+    healthCheckPath: /saude
+    envVars:
+      - key: DATABASE_URL     # endereço do banco no Neon (pedido na criação)
+        sync: false
+      - key: ADMIN_TOKEN      # senha do botão "Recarregar o seed" (gerada pelo Render)
+        generateValue: true

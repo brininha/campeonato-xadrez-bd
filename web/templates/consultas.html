@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Consultas{% endblock %}
+{% block conteudo %}
+<hgroup>
+  <h1>Consultas</h1>
+  <p>As 5 consultas do enunciado, rodando direto no banco. Campo vazio = sem filtro.
+     X é o país (na consulta 2, obrigatório; padrão Brasil), Y o hotel e Z o período.</p>
+</hgroup>
+
+{% for c in consultas %}
+<article id="consulta-{{ c.numero }}">
+  <header><strong>{{ c.numero }}. {{ c.titulo }}</strong></header>
+  <p><small>{{ c.explicacao }}</small></p>
+  <form hx-get="/consultas/{{ c.numero }}" hx-target="#resultado-{{ c.numero }}" class="filtros">
+    {% if 'pais' in c.parametros %}
+    <label>X · País
+      <select name="pais">
+        {% for p in paises %}<option {% if p.nome == 'Brasil' %}selected{% endif %}>{{ p.nome }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if 'pais_opc' in c.parametros %}
+    <label>X · País
+      <select name="pais_opc">
+        <option value="">Todos</option>
+        {% for p in paises %}<option>{{ p.nome }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if 'hotel' in c.parametros %}
+    <label>Y · Hotel
+      <select name="hotel">
+        <option value="">Todos</option>
+        {% for h in hoteis %}<option value="{{ h.cod_hotel }}">{{ h.nome }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if 'ini' in c.parametros %}
+    <label>Z · De <input type="date" name="ini"></label>
+    <label>até <input type="date" name="fim"></label>
+    {% endif %}
+    {% if 'data' in c.parametros %}
+    <label>Dia do jogo <input type="date" name="data"></label>
+    {% endif %}
+    {% if 'campeonato' in c.parametros %}
+    <label>Campeonato do histórico
+      <select name="campeonato">
+        <option value="">Todos</option>
+        {% for cp in campeonatos %}<option value="{{ cp.cod_campeonato }}">{{ cp.nome }}</option>{% endfor %}
+      </select>
+    </label>
+    {% endif %}
+    {% if 'so_historico' in c.parametros %}
+    <label class="caixa"><input type="checkbox" name="so_historico"> Só o histórico (sem o papel atual)</label>
+    {% endif %}
+    <button type="submit">Rodar</button>
+  </form>
+  <div id="resultado-{{ c.numero }}" aria-live="polite"></div>
+</article>
+{% endfor %}
+{% endblock %}

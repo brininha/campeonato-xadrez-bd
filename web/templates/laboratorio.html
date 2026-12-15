@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Laboratório{% endblock %}
+{% block conteudo %}
+<hgroup>
+  <h1>Laboratório de restrições</h1>
+  <p>Cada botão tenta violar uma regra. A tentativa roda numa transação que termina sempre em
+     <code>ROLLBACK</code>: nada é gravado, nem aqui nem na app publicada.</p>
+</hgroup>
+<p>Os casos partem de um jogo 99 válido (o primeiro, “Controle”) e mudam uma coisa só.
+   <button class="outline" onclick="document.querySelectorAll('form.tentativa').forEach(f => htmx.trigger(f, 'submit'))">Rodar todos</button></p>
+
+{% for c in casos %}
+<article id="caso-{{ c.id }}" class="caso">
+  <header>
+    <mark class="regra">{{ c.regra }}</mark> <strong>{{ c.titulo }}</strong>
+    <small class="onde">{{ c.onde }}</small>
+  </header>
+  <p>{{ c.explicacao }}</p>
+  <details>
+    <summary>SQL da tentativa</summary>
+    <pre><code>{{ c.sql }}</code></pre>
+  </details>
+  <form class="tentativa" hx-post="/laboratorio/{{ c.id }}" hx-target="#resultado-{{ c.id }}">
+    <button type="submit" class="secondary">Tentar</button>
+  </form>
+  <div id="resultado-{{ c.id }}" aria-live="polite"></div>
+</article>
+{% endfor %}
+
+<article>
+  <header><strong>Recarregar os dados</strong></header>
+  <p><small>Se alguém bagunçar os dados pelos cadastros, isto apaga tudo e roda de novo
+     <code>01</code> a <code>05</code> de <code>db/</code>. Pede a senha de administração
+     (variável <code>ADMIN_TOKEN</code> do servidor).</small></p>
+  <form method="post" action="/admin/recarregar" class="filtros"
+        onsubmit="return confirm('Apagar todos os dados e recarregar o seed?')">
+    <input type="password" name="token" placeholder="Senha de administração" required autocomplete="off">
+    <button type="submit" class="secondary outline">Recarregar o seed</button>
+  </form>
+</article>
+{% endblock %}

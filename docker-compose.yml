@@ -1,6 +1,7 @@
 # Sobe o banco (PostgreSQL 16, já com db/reset.sql aplicado) e a app web.
-#   docker compose up --build      -> app em http://localhost:8000
-#   docker compose down -v         -> apaga também os dados do banco
+#   docker-compose up --build      -> app em http://localhost:8000
+#   docker-compose down -v         -> apaga também os dados do banco
+# (com o Docker Compose v2, o comando é "docker compose", com espaço)
 services:
   banco:
     image: postgres:16
@@ -27,6 +28,8 @@ services:
       dockerfile: web/Dockerfile
     environment:
       DATABASE_URL: postgresql://xadrez:xadrez@banco:5432/xadrez
+      # Liga o botão "Recarregar o seed": ADMIN_TOKEN=senha docker-compose up
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
     ports:
       - "8000:8000"
     depends_on:
