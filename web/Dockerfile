@@ -10,6 +10,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY comum/ comum/
 COPY web/ web/
+# db/ entra na imagem para o botão "Recarregar o seed" (web/admin.py).
+COPY db/ db/
 
+# Serviços como o Render definem a porta na variável PORT; localmente, 8000.
 EXPOSE 8000
-CMD ["uvicorn", "web.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn web.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips=*"]
