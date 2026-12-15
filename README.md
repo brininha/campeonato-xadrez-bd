@@ -8,6 +8,8 @@ Banco de dados do campeonato mundial de xadrez organizado pelo clube **Gênios N
 
 **App publicada:** _(URL do Render, a preencher depois do deploy; ver [docs/deploy.md](docs/deploy.md))_
 
+**Como usar a app:** [docs/uso-da-app.md](docs/uso-da-app.md), com prints de cada aba.
+
 ## O que tem aqui
 
 - **Banco em PostgreSQL 16:** 13 tabelas, chaves, `CHECK` e triggers para as regras do campeonato.
