@@ -6,7 +6,7 @@
 
 Banco de dados do campeonato mundial de xadrez organizado pelo clube **Gênios Nerds da EACH-USP**. Trabalho semestral da disciplina de Banco de Dados I da graduação.
 
-**App publicada:** _(URL do Render, a preencher depois do deploy; ver [docs/deploy.md](docs/deploy.md))_
+**App publicada:** <https://commit-mate.onrender.com> (banco no Neon, app no Render; ver [docs/deploy.md](docs/deploy.md)). Se ficou um tempo sem acesso, a primeira abertura pode levar perto de um minuto.
 
 **Como usar a app:** [docs/uso-da-app.md](docs/uso-da-app.md), com prints de cada aba.
 
