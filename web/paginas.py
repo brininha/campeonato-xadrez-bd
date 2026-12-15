@@ -19,9 +19,20 @@ def formatar(valor) -> str:
     return str(valor)
 
 
+# Os nomes de coluna do SQL vêm sem acento; na tela, estes ganham um rótulo melhor.
+ROTULOS = {
+    "pais": "País",
+    "arbitro": "Árbitro",
+    "salao": "Salão",
+    "pais_arbitro": "País do árbitro",
+    "pais_brancas": "País das brancas",
+    "pais_pretas": "País das pretas",
+}
+
+
 def rotulo_coluna(nome: str) -> str:
-    """'qtd_jogos' -> 'Qtd jogos' (cabeçalho das tabelas das consultas)."""
-    return nome.replace("_", " ").capitalize()
+    """'pais_arbitro' -> 'País do árbitro'; 'qtd_jogos' -> 'Qtd jogos'."""
+    return ROTULOS.get(nome.lower(), nome.replace("_", " ").capitalize())
 
 
 templates.env.filters["formatar"] = formatar
