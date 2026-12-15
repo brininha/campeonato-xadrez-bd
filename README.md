@@ -8,7 +8,19 @@ Banco de dados do campeonato mundial de xadrez organizado pelo clube **Gênios N
 
 **App publicada:** <https://commit-mate.onrender.com> (banco no Neon, app no Render; ver [docs/deploy.md](docs/deploy.md)). Se ficou um tempo sem acesso, a primeira abertura pode levar perto de um minuto.
 
-**Como usar a app:** [docs/uso-da-app.md](docs/uso-da-app.md), com prints de cada aba.
+## Como testar
+
+Três jeitos, do mais simples ao mais completo:
+
+| Jeito | Precisa de | Como |
+|---|---|---|
+| **1. App publicada** | só um navegador | Abra <https://commit-mate.onrender.com>. |
+| **2. Docker, localmente** | Docker e Docker Compose | `git clone` e `docker-compose up --build`; a app abre em <http://localhost:8000>. Veja [Como rodar](#como-rodar). |
+| **3. Direto no banco** | PostgreSQL 16 | `createdb xadrez && psql -d xadrez -f db/reset.sql`, depois o psql, o DBeaver ou o menu no terminal (`python -m cli.menu`). |
+
+[![Vídeo: como testar e tour pela app](docs/video/capa.jpg)](docs/video/commit-mate-tour.mp4)
+
+**Vídeo de 3 minutos** ([docs/video/commit-mate-tour.mp4](docs/video/commit-mate-tour.mp4)): os três jeitos de testar, o passo a passo com Docker e um tour pela app com legendas e setas. O guia da app, aba por aba e com prints, está em [docs/uso-da-app.md](docs/uso-da-app.md).
 
 ## O que tem aqui
 

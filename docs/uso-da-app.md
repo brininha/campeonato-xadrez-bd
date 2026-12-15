@@ -1,6 +1,6 @@
 # Como usar a aplicação web
 
-Guia rápido da app do Commit Mate: o que tem em cada aba e como usar. Os prints foram tirados da app rodando localmente com o seed do `04_seed.sql`.
+Guia rápido da app do Commit Mate: o que tem em cada aba e como usar. Há também um [vídeo de 3 minutos](video/commit-mate-tour.mp4) com o mesmo tour, com legendas e setas. Os prints foram tirados da app rodando localmente com o seed do `04_seed.sql`.
 
 **Princípio da app:** ela não confere nenhuma regra. Ela só manda o SQL, e quem aceita ou recusa é o banco, por meio das constraints e dos triggers. Quando o banco recusa, a página mostra a mensagem dele e o SQL exato que foi enviado.
 

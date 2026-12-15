@@ -8,5 +8,6 @@
 | `deploy.md` | como publicar a app (banco no Neon, app no Render) |
 | `uso-da-app.md` | como usar a app web, aba por aba, com prints |
 | `img/` | banner do README e prints da app (`img/app/`) |
+| `video/` | vídeo de 3 minutos: como testar e tour pela app, com legendas |
 
 O planejamento, o kanban e o plano de testes ficam no Notion ("Planejamento do EP3 - BD").

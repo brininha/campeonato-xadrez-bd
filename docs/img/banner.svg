@@ -1,49 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Commit Mate: banco de dados de campeonato de xadrez">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Commit Mate: banco de dados do campeonato de xadrez">
   <defs>
-    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14181f"/>
-      <stop offset="1" stop-color="#1e2833"/>
-    </linearGradient>
-    <pattern id="casas" width="80" height="80" patternUnits="userSpaceOnUse">
-      <rect width="80" height="80" fill="#1a212b"/>
-      <rect width="40" height="40" fill="#2b3644"/>
-      <rect x="40" y="40" width="40" height="40" fill="#2b3644"/>
-    </pattern>
-    <linearGradient id="esmaece" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0.45" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
-    </linearGradient>
-    <mask id="mascara">
-      <rect width="1200" height="320" fill="url(#esmaece)"/>
-    </mask>
+    <radialGradient id="fundo" cx="0.35" cy="0.1" r="1">
+      <stop offset="0" stop-color="#fdf8ee"/>
+      <stop offset="1" stop-color="#f3ede1"/>
+    </radialGradient>
+    <!-- Peças em traço, com a base em y = 0 -->
+    <g id="peao">
+      <circle cx="0" cy="-104" r="14"/>
+      <path d="M-20 -86 Q0 -80 20 -86 Q24 -80 16 -76 Q0 -72 -16 -76 Q-24 -80 -20 -86 Z"/>
+      <path d="M-14 -74 C-14 -50 -46 -36 -46 0 M14 -74 C14 -50 46 -36 46 0"/>
+    </g>
+    <g id="cavalo">
+      <path d="M-34 0 C-34 -26 -26 -44 -12 -58 C-24 -54 -38 -58 -48 -66 C-58 -74 -56 -88 -46 -100 C-38 -110 -30 -122 -22 -130 L-20 -146 L-8 -132 L0 -148 L6 -130 C34 -120 50 -86 48 -48 L46 0"/>
+      <path d="M2 -130 C26 -106 34 -70 32 0"/>
+      <circle cx="-26" cy="-108" r="3.5"/>
+      <path d="M-50 -76 Q-44 -72 -40 -76"/>
+    </g>
+    <g id="dama">
+      <rect x="-44" y="-14" width="88" height="14" rx="2"/>
+      <path d="M-40 -14 V-58 H40 V-14"/>
+      <path d="M-34 -36 H34"/>
+      <path d="M-40 -58 L-58 -112 M-18 -58 L-24 -128 M0 -58 V-136 M18 -58 L24 -128 M40 -58 L58 -112"/>
+      <circle cx="-58" cy="-121" r="9"/><circle cx="-24" cy="-137" r="9"/><circle cx="0" cy="-145" r="9"/>
+      <circle cx="24" cy="-137" r="9"/><circle cx="58" cy="-121" r="9"/>
+    </g>
+    <g id="rei">
+      <path d="M-52 -42 C-82 -64 -76 -128 -34 -126 C-16 -126 -6 -116 0 -104 C6 -116 16 -126 34 -126 C76 -128 82 -64 52 -42 Z"/>
+      <path d="M-42 -50 C-64 -68 -60 -116 -32 -114 C-18 -114 -10 -106 -6 -94 L-6 -50 Z M42 -50 C64 -68 60 -116 32 -114 C18 -114 10 -106 6 -94 L6 -50 Z"/>
+      <rect x="-50" y="-42" width="100" height="42" rx="2"/>
+      <rect x="-40" y="-32" width="80" height="22" rx="1"/>
+      <circle cx="0" cy="-120" r="10"/>
+      <path d="M-6 -130 V-140 H-16 V-152 H-6 V-162 H6 V-152 H16 V-140 H6 V-130"/>
+    </g>
+    <g id="bispo">
+      <circle cx="0" cy="-148" r="9"/>
+      <path d="M-26 -108 C-26 -126 -14 -138 0 -138 C14 -138 26 -126 26 -108 C26 -92 16 -84 0 -84 C-16 -84 -26 -92 -26 -108 Z"/>
+      <path d="M-4 -122 V-114 H-12 V-104 H-4 V-96 H4 V-104 H12 V-114 H4 V-122 Z"/>
+      <path d="M-14 -84 L-46 0 M14 -84 L46 0"/>
+    </g>
+    <g id="torre">
+      <path d="M-46 -100 V-132 H-32 V-120 H-14 V-132 H14 V-120 H32 V-132 H46 V-100 Z"/>
+      <path d="M-26 -114 H26"/>
+      <path d="M-38 -100 V-22 M38 -100 V-22"/>
+      <rect x="-48" y="-22" width="96" height="22" rx="2"/>
+      <path d="M-40 -14 H40"/>
+    </g>
   </defs>
 
-  <rect width="1200" height="320" rx="18" fill="url(#fundo)"/>
+  <rect width="1280" height="440" fill="url(#fundo)"/>
 
-  <!-- tabuleiro discreto, surgindo da esquerda para a direita -->
-  <rect width="1200" height="320" fill="url(#casas)" mask="url(#mascara)"/>
+  <text x="640" y="74" text-anchor="middle" font-family="'Noto Sans','Open Sans',Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#cf4532">COMMIT MATE · BANCO DE DADOS I · EACH-USP · 2026</text>
+  <text x="640" y="142" text-anchor="middle" font-family="Lora,'Noto Serif',Georgia,'DejaVu Serif',serif" font-size="54" font-weight="700" fill="#1d1914">Banco de dados do campeonato <tspan font-style="italic" font-weight="400" fill="#cf4532">de xadrez</tspan></text>
+  <text x="640" y="186" text-anchor="middle" font-family="'Noto Sans','Open Sans',Arial,sans-serif" font-size="17" fill="#5a524a">Manuela Campos Amorim · Mariana Medeiros Santos · Mikelly Dantas Reis · Sabrina Cristan</text>
 
-  <!-- peças em traço simples: peão, torre, rei -->
-  <g fill="none" stroke="#e8c97a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <g transform="translate(700 110)">
-      <circle cx="50" cy="38" r="18"/>
-      <path d="M36 62 H64 M41 62 Q45 100 32 126 M59 62 Q55 100 68 126"/>
-      <rect x="24" y="126" width="52" height="14" rx="3"/>
-    </g>
-    <g transform="translate(850 80)">
-      <path d="M26 44 V14 H38 V26 H46 V14 H54 V26 H62 V14 H74 V44 Z"/>
-      <path d="M32 44 L29 156 M68 44 L71 156"/>
-      <rect x="22" y="156" width="56" height="14" rx="3"/>
-    </g>
-    <g transform="translate(1000 50)">
-      <path d="M50 6 V51 M38 20 H62"/>
-      <path d="M26 64 Q50 38 74 64 L69 186 H31 Z"/>
-      <path d="M31 104 H69"/>
-      <rect x="20" y="186" width="60" height="14" rx="3"/>
-    </g>
+  <!-- linha ondulada que serve de chão -->
+  <path d="M40 412 C80 398 120 396 160 404 C180 408 190 410 200 408 L1080 408 C1120 406 1160 392 1200 394 C1220 395 1232 400 1240 402" fill="none" stroke="#1d1914" stroke-width="3" stroke-linecap="round"/>
+
+  <g fill="none" stroke="#1d1914" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#peao" x="300" y="408"/>
+    <use href="#cavalo" x="440" y="408"/>
+    <use href="#dama" x="590" y="408"/>
+    <use href="#bispo" x="900" y="408"/>
+    <use href="#torre" x="1040" y="408"/>
   </g>
-
-  <!-- título -->
-  <text x="70" y="160" font-family="Georgia,'DejaVu Serif','Times New Roman',serif" font-size="80" font-weight="700" fill="#e8c97a">Commit Mate</text>
-  <text x="72" y="208" font-family="Georgia,'DejaVu Serif','Times New Roman',serif" font-size="26" fill="#d9dee4">Banco de dados de campeonato de xadrez</text>
+  <use href="#rei" x="748" y="408" fill="none" stroke="#cf4532" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
