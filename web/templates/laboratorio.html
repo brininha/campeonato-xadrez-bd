@@ -6,8 +6,12 @@
   <p>Cada botão tenta violar uma regra. A tentativa roda numa transação que termina sempre em
      <code>ROLLBACK</code>: nada é gravado, nem aqui nem na app publicada.</p>
 </hgroup>
-<p>Os casos partem de um jogo novo válido (o primeiro, “Controle”) e mudam uma coisa só. O número do jogo e o dia são escolhidos livres na hora, então jogos criados pela app não atrapalham.
-   <button class="outline" onclick="document.querySelectorAll('form.tentativa').forEach(f => htmx.trigger(f, 'submit'))">Rodar todos</button></p>
+<div class="barra">
+  <p>Os casos partem de um jogo novo válido (o primeiro, “Controle”) e mudam uma coisa só. O número do jogo e o dia são escolhidos livres na hora, então jogos criados pela app não atrapalham.</p>
+  <button onclick="document.querySelectorAll('form.tentativa').forEach(f => htmx.trigger(f, 'submit'))">Rodar todos</button>
+</div>
+
+{% if aviso %}<p class="aviso" role="status">{{ aviso }}</p>{% endif %}
 
 {% for c in casos %}
 <article id="caso-{{ c.id }}" class="caso">
@@ -16,13 +20,15 @@
     <small class="onde">{{ c.onde }}</small>
   </header>
   <p>{{ c.explicacao }}</p>
-  <details>
-    <summary>SQL da tentativa</summary>
-    <pre><code>{{ c.sql }}</code></pre>
-  </details>
-  <form class="tentativa" hx-post="/laboratorio/{{ c.id }}" hx-target="#resultado-{{ c.id }}">
-    <button type="submit" class="secondary">Tentar</button>
-  </form>
+  <div class="linha-acao">
+    <form class="tentativa" hx-post="/laboratorio/{{ c.id }}" hx-target="#resultado-{{ c.id }}">
+      <button type="submit" class="secondary outline pequeno">Tentar</button>
+    </form>
+    <details>
+      <summary>SQL da tentativa</summary>
+      <pre><code>{{ c.sql }}</code></pre>
+    </details>
+  </div>
   <div id="resultado-{{ c.id }}" aria-live="polite"></div>
 </article>
 {% endfor %}

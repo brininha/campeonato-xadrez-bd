@@ -10,7 +10,7 @@
 {% if ok %}<p class="sucesso" role="status">✓ {{ ok }}</p>{% endif %}
 {% include "_erro.html" %}
 
-<p><a href="/cadastros/{{ nome }}/novo" role="button">{% if tabela.criar_em %}Novo jogo (assistente){% else %}Incluir{% endif %}</a></p>
+<p class="acao-topo"><a href="/cadastros/{{ nome }}/novo" role="button">{% if tabela.criar_em %}Novo jogo (assistente){% else %}Incluir{% endif %}</a></p>
 
 {% if linhas %}
 <div class="overflow-auto">
@@ -28,10 +28,10 @@
       <td>{% if c.tipo == 'ref' %}{{ rotulos[c.nome].get(v, v) }}{% elif c.tipo == 'data' %}{{ linha[c.nome]|formatar }}{% else %}{{ linha[c.colunas[0]]|formatar }}{% endif %}</td>
       {% endfor %}
       <td class="acoes">
-        <a href="/cadastros/{{ nome }}/{{ k }}/editar">Editar</a>
+        <a href="/cadastros/{{ nome }}/{{ k }}/editar" role="button" class="secondary outline pequeno">Editar</a>
         <form method="post" action="/cadastros/{{ nome }}/{{ k }}/apagar"
               onsubmit="return confirm('Apagar este registro? Registros que dependem dele podem ser apagados junto (ON DELETE CASCADE).')">
-          <button type="submit" class="outline secondary apagar">Apagar</button>
+          <button type="submit" class="outline perigo pequeno">Apagar</button>
         </form>
       </td>
     </tr>

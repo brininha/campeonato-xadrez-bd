@@ -1,39 +1,89 @@
 /* Ajustes por cima do Pico.css */
+:root {
+  --pico-border-radius: .5rem;
+  --pico-form-element-spacing-vertical: .65rem;
+}
+
 .marca { font-weight: 700; }
 td small { color: var(--pico-muted-color); }
 #filtro-hotel { max-width: 24rem; }
-footer { margin-top: 2rem; text-align: center; }
+footer { margin-top: 2rem; text-align: center; color: var(--pico-muted-color); }
 
-/* Navegação: cabe em telas estreitas */
+/* Cabeçalho: linha fina embaixo e menu que cabe em telas estreitas */
+body > header { border-bottom: 1px solid var(--pico-muted-border-color); }
+body > main { padding-top: 1.75rem; }
+@media (max-width: 576px) {
+  header nav li { padding-top: .2rem; padding-bottom: .2rem; }
+}
 header nav { flex-wrap: wrap; }
+header nav ul:last-child { flex-wrap: wrap; }
+header nav a { white-space: nowrap; }
+hgroup { margin-bottom: 1.5rem; }
+hgroup > p { margin-top: .25rem; }
+
+/* Botões: largura do texto, mesma altura, nunca colados */
+button, [role=button] { font-weight: 500; }
+button.pequeno, [role=button].pequeno {
+  width: auto; margin: 0;
+  padding: .3rem .8rem; font-size: .875rem;
+}
+.botoes {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  justify-content: flex-end; align-items: center;
+  margin-top: .5rem;
+}
+.botoes > button, .botoes > [role=button] { width: auto; min-width: 8rem; margin: 0; }
+@media (max-width: 576px) {
+  .botoes > button, .botoes > [role=button] { flex: 1 1 0; }
+}
+.acao-topo { margin-bottom: 1.5rem; }
+.acao-topo > [role=button] { margin: 0; }
 
 /* Avisos */
 .sucesso { color: var(--pico-ins-color); font-weight: 600; }
 .aviso { color: var(--pico-del-color); }
-.recusa { border-left: 4px solid var(--pico-del-color); }
+.recusa { border-left: 3px solid var(--pico-del-color); }
 .recusa header { display: flex; gap: .5rem; align-items: center; }
 .mensagem-banco { font-family: var(--pico-font-family-monospace); }
-mark.regra { font-weight: 700; padding: 0 .4rem; border-radius: .25rem; }
+mark.regra { font-weight: 700; padding: .05rem .45rem; border-radius: .35rem; }
 
 /* Cadastros */
 .grade-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
 .grade-cartoes article { margin: 0; }
 .contagem { float: right; color: var(--pico-muted-color); }
 .grade-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0 1rem; }
-.botoes { display: flex; gap: 1rem; }
-td.acoes { white-space: nowrap; }
-td.acoes form { display: inline; margin: 0; }
-button.apagar { padding: .1rem .6rem; margin: 0 0 0 .5rem; font-size: .85rem; width: auto; }
+td.acoes { white-space: nowrap; text-align: right; }
+td.acoes > * { vertical-align: middle; }
+td.acoes form { display: inline; margin: 0 0 0 .4rem; }
+button.outline.perigo { color: var(--pico-del-color); border-color: var(--pico-del-color); }
+button.outline.perigo:hover { background: var(--pico-del-color); color: var(--pico-primary-inverse); }
 
 /* Consultas e laboratório */
-form.filtros { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: end; }
-form.filtros label { flex: 1 1 12rem; }
-form.filtros button { width: auto; }
+form.filtros { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: flex-end; }
+form.filtros > * { margin-bottom: var(--pico-spacing); }
+form.filtros > label { flex: 1 1 12rem; }
+form.filtros > label > :is(input, select) { margin-bottom: 0; }
+form.filtros > input { flex: 1 1 16rem; }
+form.filtros > button { width: auto; }
+/* Caixa de seleção com a mesma altura dos campos, centralizada neles */
+label.caixa {
+  flex: 0 1 auto; display: flex; align-items: center; gap: .5rem;
+  min-height: calc(1rem * var(--pico-line-height) + var(--pico-form-element-spacing-vertical) * 2 + var(--pico-border-width) * 2);
+}
+label.caixa > input { margin: 0; }
+
+.barra { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.barra > p { margin: 0; flex: 1 1 24rem; }
+.barra > button { width: auto; margin: 0; }
+
 .caso header { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
 .caso .onde { margin-left: auto; color: var(--pico-muted-color); }
-.veredito { font-weight: 600; }
+.caso .linha-acao { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.caso .linha-acao form { margin: 0; }
+.caso .linha-acao details { flex: 1 1 16rem; margin: 0; }
+.caso .linha-acao details[open] { flex-basis: 100%; order: 2; }
+.veredito { font-weight: 600; margin: 1rem 0 .5rem; }
 .veredito.certo { color: var(--pico-ins-color); }
 .veredito.errado, .veredito.outro { color: var(--pico-del-color); }
 .veredito.pendente { color: var(--pico-muted-color); }
 pre code { white-space: pre-wrap; }
-label.caixa { flex: 0 1 auto; }
