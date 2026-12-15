@@ -71,6 +71,17 @@ async def banco_fora_do_ar(request: Request, erro: psycopg.OperationalError):
     )
 
 
+@app.exception_handler(psycopg.errors.UndefinedTable)
+async def banco_vazio(request: Request, erro: psycopg.errors.UndefinedTable):
+    contexto = {
+        "titulo": "O banco ainda está vazio.",
+        "explicacao": "As tabelas não existem. Carregue o esquema e o seed com "
+                      "\"Recarregar o seed\", no fim do Laboratório.",
+        "mensagem": str(erro),
+    }
+    return templates.TemplateResponse(request, "erro.html", contexto, status_code=503)
+
+
 @app.get("/", response_class=HTMLResponse)
 def inicio(request: Request, hotel: str | None = None, criado: str | None = None):
     cod_hotel = _hotel(hotel)
