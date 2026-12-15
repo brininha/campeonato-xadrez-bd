@@ -13,10 +13,12 @@
     <nav>
       <ul><li><a href="/" class="marca">♟️ Commit Mate</a></li></ul>
       <ul>
-        <li><a href="/" {% if request.url.path == '/' %}aria-current="page"{% endif %}>Jogos</a></li>
-        <li><span class="em-breve" title="Em construção">Cadastros</span></li>
-        <li><span class="em-breve" title="Em construção">Consultas</span></li>
-        <li><span class="em-breve" title="Em construção">Laboratório</span></li>
+        {% set atual = request.url.path %}
+        <li><a href="/" {% if atual == '/' %}aria-current="page"{% endif %}>Jogos</a></li>
+        <li><a href="/novo-jogo" {% if atual == '/novo-jogo' %}aria-current="page"{% endif %}>Novo jogo</a></li>
+        <li><a href="/cadastros" {% if atual.startswith('/cadastros') %}aria-current="page"{% endif %}>Cadastros</a></li>
+        <li><a href="/consultas" {% if atual == '/consultas' %}aria-current="page"{% endif %}>Consultas</a></li>
+        <li><a href="/laboratorio" {% if atual == '/laboratorio' %}aria-current="page"{% endif %}>Laboratório</a></li>
       </ul>
     </nav>
   </header>

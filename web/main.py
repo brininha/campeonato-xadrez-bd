@@ -2,23 +2,29 @@
 
 FastAPI + Jinja2 + HTMX + Pico.css, SQL puro via comum/db.py.
 Rodar localmente:  uvicorn web.main:app --reload
-"""
 
-from pathlib import Path
+Páginas (cada uma no seu módulo):
+  /              programação dos jogos (este arquivo)
+  /cadastros     CRUD das 13 tabelas (cadastros.py, tabelas.py)
+  /novo-jogo     assistente: jogo + 2 jogadores + movimentos numa transação (novo_jogo.py)
+  /consultas     as 5 consultas com X, Y e Z (consultas.py)
+  /laboratorio   tenta violar cada restrição, sempre com ROLLBACK (laboratorio.py)
+  /admin/...     recarregar o seed, protegido por ADMIN_TOKEN (admin.py)
+"""
 
 import psycopg
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 
 from comum import db
-
-PASTA = Path(__file__).parent
+from web import admin, cadastros, consultas, laboratorio, novo_jogo
+from web.paginas import PASTA, templates
 
 app = FastAPI(title="Commit Mate", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=PASTA / "static"), name="static")
-templates = Jinja2Templates(directory=PASTA / "templates")
+for modulo in (cadastros, novo_jogo, consultas, laboratorio, admin):
+    app.include_router(modulo.router)
 
 # Programação dos jogos. A data vem da Jornada (dia, mes, ano).
 SQL_JOGOS = """
@@ -66,7 +72,7 @@ async def banco_fora_do_ar(request: Request, erro: psycopg.OperationalError):
 
 
 @app.get("/", response_class=HTMLResponse)
-def inicio(request: Request, hotel: str | None = None):
+def inicio(request: Request, hotel: str | None = None, criado: str | None = None):
     cod_hotel = _hotel(hotel)
     return templates.TemplateResponse(
         request,
@@ -75,6 +81,7 @@ def inicio(request: Request, hotel: str | None = None):
             "jogos": db.consultar(SQL_JOGOS, {"hotel": cod_hotel}),
             "hoteis": db.consultar(SQL_HOTEIS),
             "hotel_escolhido": cod_hotel,
+            "criado": criado,
         },
     )
 

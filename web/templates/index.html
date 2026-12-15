@@ -5,6 +5,8 @@
   <h1>Programação dos jogos</h1>
   <p>Todos os jogos do campeonato, por data, hotel e salão.</p>
 </hgroup>
+{% if criado %}<p class="sucesso" role="status">✓ Jogo {{ criado }} gravado, com os dois jogadores e os movimentos.</p>{% endif %}
+<p><a href="/novo-jogo" role="button">Novo jogo</a></p>
 
 <label for="filtro-hotel">Hotel</label>
 <select id="filtro-hotel" name="hotel"

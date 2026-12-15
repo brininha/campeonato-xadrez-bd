@@ -1,6 +1,39 @@
 /* Ajustes por cima do Pico.css */
 .marca { font-weight: 700; }
-.em-breve { color: var(--pico-muted-color); cursor: not-allowed; }
 td small { color: var(--pico-muted-color); }
 #filtro-hotel { max-width: 24rem; }
 footer { margin-top: 2rem; text-align: center; }
+
+/* Navegação: cabe em telas estreitas */
+header nav { flex-wrap: wrap; }
+
+/* Avisos */
+.sucesso { color: var(--pico-ins-color); font-weight: 600; }
+.aviso { color: var(--pico-del-color); }
+.recusa { border-left: 4px solid var(--pico-del-color); }
+.recusa header { display: flex; gap: .5rem; align-items: center; }
+.mensagem-banco { font-family: var(--pico-font-family-monospace); }
+mark.regra { font-weight: 700; padding: 0 .4rem; border-radius: .25rem; }
+
+/* Cadastros */
+.grade-cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.grade-cartoes article { margin: 0; }
+.contagem { float: right; color: var(--pico-muted-color); }
+.grade-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0 1rem; }
+.botoes { display: flex; gap: 1rem; }
+td.acoes { white-space: nowrap; }
+td.acoes form { display: inline; margin: 0; }
+button.apagar { padding: .1rem .6rem; margin: 0 0 0 .5rem; font-size: .85rem; width: auto; }
+
+/* Consultas e laboratório */
+form.filtros { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: end; }
+form.filtros label { flex: 1 1 12rem; }
+form.filtros button { width: auto; }
+.caso header { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.caso .onde { margin-left: auto; color: var(--pico-muted-color); }
+.veredito { font-weight: 600; }
+.veredito.certo { color: var(--pico-ins-color); }
+.veredito.errado, .veredito.outro { color: var(--pico-del-color); }
+.veredito.pendente { color: var(--pico-muted-color); }
+pre code { white-space: pre-wrap; }
+label.caixa { flex: 0 1 auto; }
