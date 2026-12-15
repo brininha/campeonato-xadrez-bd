@@ -22,6 +22,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date
 
+import psycopg
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
@@ -240,7 +241,14 @@ def _veredito(caso: Caso, resultado: execucao.Resultado) -> tuple[str, str]:
 
 @router.get("/laboratorio", response_class=HTMLResponse)
 def pagina(request: Request):
-    base = Base.ler()
+    try:
+        base = Base.ler()
+    except psycopg.errors.UndefinedTable:
+        # Banco vazio (ex.: Neon recém-criado): sem casos, mas com o botão de recarga,
+        # que fica nesta página e é o jeito de carregar o esquema e o seed.
+        aviso = ("O banco ainda não tem as tabelas. Carregue o esquema e o seed com "
+                 "\"Recarregar o seed\", no fim da página.")
+        return templates.TemplateResponse(request, "laboratorio.html", {"casos": [], "aviso": aviso})
     casos = [montar(c, base) for c in CASOS]
     return templates.TemplateResponse(request, "laboratorio.html", {"casos": casos, "base": base})
 

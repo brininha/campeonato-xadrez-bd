@@ -7,7 +7,7 @@ Guia rápido da app do Commit Mate: o que tem em cada aba e como usar. Os prints
 ## Como abrir
 
 - **Localmente:** `docker-compose up --build` e abra <http://localhost:8000>. Detalhes no [README](../README.md).
-- **Publicada:** pela URL do Render que está no README. Se a app ficou um tempo sem acesso, a primeira abertura pode levar perto de um minuto ([por quê](deploy.md)).
+- **Publicada:** <https://commit-mate.onrender.com>. Se a app ficou um tempo sem acesso, a primeira abertura pode levar perto de um minuto ([por quê](deploy.md)).
 
 O menu no topo tem cinco abas: **Jogos**, **Novo jogo**, **Cadastros**, **Consultas** e **Laboratório**.
 
