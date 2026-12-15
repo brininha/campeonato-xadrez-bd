@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}{{ tabela.titulo }}{% endblock %}
+{% block conteudo %}
+<nav aria-label="breadcrumb"><ul>
+  <li><a href="/cadastros">Cadastros</a></li>
+  <li><a href="/cadastros/{{ nome }}">{{ tabela.titulo }}</a></li>
+  <li>{{ 'Editar' if chave else 'Incluir' }}</li>
+</ul></nav>
+<h1>{{ 'Editar' if chave else 'Incluir' }} · {{ tabela.titulo }}</h1>
+
+{% include "_erro.html" %}
+
+<form method="post">
+  <div class="grade-campos">
+  {% for c in tabela.campos %}
+    {% set v = valores.get(c.nome, '') %}
+    <label>{{ c.rotulo }}{% if not c.obrigatorio %} <small>(opcional)</small>{% endif %}
+    {% if c.tipo == 'ref' %}
+      <select name="{{ c.nome }}" {% if c.obrigatorio %}required{% endif %}>
+        <option value="">Escolha…</option>
+        {% for o in opcoes[c.nome] %}
+        <option value="{{ o.valor }}" {% if o.valor == v %}selected{% endif %}>{{ o.rotulo }}</option>
+        {% endfor %}
+      </select>
+    {% elif c.tipo == 'escolha' %}
+      <select name="{{ c.nome }}" {% if c.obrigatorio %}required{% endif %}>
+        <option value="">Escolha…</option>
+        {% for o in c.opcoes %}<option {% if o == v %}selected{% endif %}>{{ o }}</option>{% endfor %}
+      </select>
+    {% elif c.tipo == 'data' %}
+      <input type="date" name="{{ c.nome }}" value="{{ v }}" {% if c.obrigatorio %}required{% endif %}>
+    {% elif c.tipo == 'int' %}
+      <input type="number" name="{{ c.nome }}" value="{{ v }}" {% if c.obrigatorio %}required{% endif %}>
+    {% else %}
+      <input type="text" name="{{ c.nome }}" value="{{ v }}" {% if c.tamanho %}maxlength="{{ c.tamanho }}"{% endif %} {% if c.obrigatorio %}required{% endif %}>
+    {% endif %}
+    </label>
+  {% endfor %}
+  </div>
+  <div class="botoes">
+    <button type="submit">Salvar</button>
+    <a href="/cadastros/{{ nome }}" role="button" class="secondary outline">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{# Mostra a recusa do banco (ErroDoBanco) ou um aviso simples (texto). #}
+{% if erro %}
+<article class="recusa" role="alert">
+  {% if erro.mensagem is defined %}
+  <header>
+    {% if erro.regra %}<mark class="regra">{{ erro.regra }}</mark>{% endif %}
+    <strong>O banco recusou: {{ erro.tipo }}</strong>
+  </header>
+  <p class="mensagem-banco">{{ erro.mensagem }}</p>
+  {% if erro.constraint %}<p><small>Constraint: <code>{{ erro.constraint }}</code></small></p>{% endif %}
+  {% else %}
+  <strong>{{ erro }}</strong>
+  {% endif %}
+</article>
+{% endif %}
+{% if sql_texto %}
+<details {% if erro %}open{% endif %}>
+  <summary>SQL enviado ao banco</summary>
+  <pre><code>{{ sql_texto }}</code></pre>
+</details>
+{% endif %}
