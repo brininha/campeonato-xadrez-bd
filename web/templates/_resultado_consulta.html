@@ -1,0 +1,20 @@
+{% if aviso %}<p class="aviso">{{ aviso }}</p>{% endif %}
+{% include "_erro.html" %}
+{% if linhas is not none %}
+  {% if linhas %}
+  <div class="overflow-auto">
+  <table class="striped">
+    <thead><tr>{% for col in linhas[0].keys() %}<th>{{ col|rotulo_coluna }}</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for linha in linhas %}
+      <tr>{% for valor in linha.values() %}<td>{{ valor|formatar }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p><small>{{ linhas|length }} linha{{ 's' if linhas|length != 1 }}.</small></p>
+  {% else %}
+  <p>Nenhuma linha.</p>
+  {% endif %}
+{% endif %}
+{% if chamada %}<p><small>SQL: <code>{{ chamada }}</code></small></p>{% endif %}
