@@ -6,7 +6,7 @@
   <p>Cada botão tenta violar uma regra. A tentativa roda numa transação que termina sempre em
      <code>ROLLBACK</code>: nada é gravado, nem aqui nem na app publicada.</p>
 </hgroup>
-<p>Os casos partem de um jogo 99 válido (o primeiro, “Controle”) e mudam uma coisa só.
+<p>Os casos partem de um jogo novo válido (o primeiro, “Controle”) e mudam uma coisa só. O número do jogo e o dia são escolhidos livres na hora, então jogos criados pela app não atrapalham.
    <button class="outline" onclick="document.querySelectorAll('form.tentativa').forEach(f => htmx.trigger(f, 'submit'))">Rodar todos</button></p>
 
 {% for c in casos %}

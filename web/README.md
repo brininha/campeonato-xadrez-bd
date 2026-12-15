@@ -29,7 +29,9 @@ No laboratório, `execucao.rodar(comandos, desfazer=True)` troca o `COMMIT` por 
 
 ## Casos do laboratório
 
-Todos partem de um jogo 99 válido, no Salão Atlântico do Grand Plaza, em 17/11, e mudam uma única coisa. O primeiro caso, "Controle", é esse jogo sem mudança nenhuma e tem que ser aceito. Ele prova que as outras recusas vêm da regra testada.
+Todos partem de um jogo novo válido, no Salão Atlântico do Grand Plaza, e mudam uma única coisa. O primeiro caso, "Controle", é esse jogo sem mudança nenhuma e tem que ser aceito. Ele prova que as outras recusas vêm da regra testada.
+
+Os números que poderiam colidir com dados criados pela app são lidos do banco a cada tentativa (classe `Base`): o número do jogo (99, ou o seguinte ao maior), uma jornada nova num dia sem jogos (criada na própria tentativa, para não esbarrar na R7), o próximo número de participante e o próximo código de salão. A R4 usa a capacidade atual do salão, e a R7 repete o salão e o dia do primeiro jogo da programação. Assim, cadastrar jogos pela app não quebra o laboratório. Só apagar ou alterar os registros do seed que os casos usam (Salão Atlântico, Rafael Lima, Carlsen, Gukesh) é que quebra; aí, "Recarregar o seed".
 
 Enquanto uma restrição não está no banco, o caso aparece como "aceito: ainda não está no banco". Quando a Frente 3 ou a Frente 4 sobe o trigger, o mesmo botão passa a mostrar a recusa.
 
